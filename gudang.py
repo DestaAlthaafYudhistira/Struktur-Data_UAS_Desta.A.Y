@@ -27,12 +27,6 @@ class Gudang:
                 kolom.append(self.stok[i][j])
             print(f"{self.barang[j]:<8}: {total_rekursif(kolom):>4}")
 
-        print("\nJejak rekursi untuk stok Beras:")
-        kolom = []
-        for i in range(len(self.nama_gudang)):
-            kolom.append(self.stok[i][0])
-        total_rekursif(kolom, 0, True)
-
 
 # SEARCHING
 def binary_search(arr, target, kiri, kanan, langkah=0):

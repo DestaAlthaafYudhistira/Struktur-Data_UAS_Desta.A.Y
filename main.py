@@ -122,7 +122,6 @@ def layani_penerima():
         print("Melayani penerima: " + nama)
 
 
-# ---------- MENU UTAMA ----------
 def menu():
     while True:
         print("\n" + "=" * 45)
