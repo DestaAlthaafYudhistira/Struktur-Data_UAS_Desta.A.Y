@@ -44,16 +44,12 @@ def binary_search(arr, target, kiri, kanan, langkah=0):
 
 
 # REKURSI
-def total_rekursif(arr, i=0, tampil=False):
+def total_rekursif(arr, i=0):
     """Jumlah semua elemen secara rekursif."""
     jarak = "   " * i
     if i == len(arr):                   # base case
-        if tampil:
-            print(f"{jarak}i={i}: elemen habis -> kembali 0")
+        print(f"{jarak}i={i}: elemen habis -> kembali 0")
         return 0
-    if tampil:
-        print(f"{jarak}i={i}: {arr[i]} + (total sisanya)")
-    hasil = arr[i] + total_rekursif(arr, i + 1, tampil)
-    if tampil:
-        print(f"{jarak}i={i}: hasil = {hasil}")
+    hasil = arr[i] + total_rekursif(arr, i + 1)
+    print(f"{jarak}i={i}: hasil = {hasil}")
     return hasil

@@ -3,6 +3,7 @@ from gudang import Gudang, binary_search
 from stack import Stack
 from antrian import Queue
 from linked_list import LinkedList
+from tree import Tree
 
 # ---------- DATA AWAL ----------
 barang = ["Beras", "Gula", "Mie", "Minyak", "Telur"]   # harus urut (untuk binary search)
@@ -19,15 +20,21 @@ katalog = {
     "Telur":  {"kategori": "Protein",     "satuan": "butir"},
 }
 
-# TREE (dictionary bersarang): hierarki kategori
-tree = {
-    "Sembako": {
-        "Karbohidrat": {"Beras": {}, "Mie": {}},
-        "Protein":     {"Telur": {}},
-        "Lemak":       {"Minyak": {}},
-        "Pemanis":     {"Gula": {}},
-    }
-}
+# TREE: hierarki kategori
+tree = Tree("Sembako")
+karbohidrat = Tree("Karbohidrat")
+karbohidrat.tambah_anak(Tree("Beras"))
+karbohidrat.tambah_anak(Tree("Mie"))
+tree.tambah_anak(karbohidrat)
+protein = Tree("Protein")
+protein.tambah_anak(Tree("Telur"))
+tree.tambah_anak(protein)
+lemak = Tree("Lemak")
+lemak.tambah_anak(Tree("Minyak"))
+tree.tambah_anak(lemak)
+pemanis = Tree("Pemanis")
+pemanis.tambah_anak(Tree("Gula"))
+tree.tambah_anak(pemanis)
 
 # OBJEK
 gudang = Gudang(barang, nama_gudang, stok)
@@ -57,14 +64,7 @@ def tampil_daftar(judul, daftar):
         print(str(i + 1) + ". " + daftar[i])
 
 
-def tampil_tree(node, level=0):
-    """Menampilkan tree secara rekursif."""
-    for nama in node:
-        print("   " * level + "- " + nama)
-        tampil_tree(node[nama], level + 1)
-
-
-# ---------- FITUR MENU ----------
+# FITUR MENU
 def tambah_donasi():
     if riwayat.top == riwayat.maks:
         print("Riwayat donasi penuh, tidak bisa menambah donasi.")
@@ -128,7 +128,7 @@ def menu():
         print("   PANGANKITA - Gudang Bantuan Sembako")
         print("=" * 45)
         print("1.  Lihat stok gudang")
-        print("2.  Tambah donasi")
+        print("2.  Tambah donasi (Stack)")
         print("3.  Batalkan donasi terakhir (Stack)")
         print("4.  Riwayat donasi (Stack)")
         print("5.  Daftar donasi (Linked List)")
@@ -157,7 +157,7 @@ def menu():
             info_barang()
         elif pilih == 7:
             print("\n--- KATEGORI BARANG ---")
-            tampil_tree(tree)
+            tree.tampil()
         elif pilih == 8:
             daftar_penerima()
         elif pilih == 9:
