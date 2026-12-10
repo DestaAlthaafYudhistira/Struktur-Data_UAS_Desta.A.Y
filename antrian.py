@@ -1,31 +1,44 @@
 class Queue:
     def __init__(self, maks):
-        self.data = []
+        self.data = [None] * maks
         self.maks = maks
+        self.head = 0
+        self.rear = 0
+        self.jumlah = 0
+
+    def isEmpty(self):
+        return self.jumlah == 0
+
+    def isFull(self):
+        return self.jumlah == self.maks
 
     def enqueue(self, isi):
-        if len(self.data) == self.maks:
+        if self.isFull():
             print("Antrian penuh!")
-            print("Overflow!")
-        else:
-            self.data.append(isi)
+            return
+        self.data[self.rear] = isi
+        self.rear = (self.rear + 1) % self.maks
+        self.jumlah += 1
 
     def dequeue(self):
-        if len(self.data) == 0:
+        if self.isEmpty():
             print("Antrian kosong!")
-            print("Underflow!")
             return None
-        return self.data.pop(0)
+        nilai = self.data[self.head]
+        self.data[self.head] = None
+        self.head = (self.head + 1) % self.maks
+        self.jumlah -= 1
+        return nilai
 
     def depan(self):
-        """Lihat penerima paling depan tanpa mengeluarkannya."""
-        if len(self.data) == 0:
+        if self.isEmpty():
             return None
-        return self.data[0]
+        return self.data[self.head]
 
     def display(self):
-        if len(self.data) == 0:
+        if self.isEmpty():
             print("Antrian kosong!")
-        else:
-            for i in range(len(self.data)):
-                print(str(i + 1) + ". " + self.data[i])
+            return
+        for i in range(self.jumlah):
+            indeks = (self.head + i) % self.maks
+            print(str(i + 1) + ". " + str(self.data[indeks]))
