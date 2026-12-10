@@ -20,11 +20,17 @@ class Stack:
         self.top -= 1
         return self.data.pop()
 
+    def peek(self):
+        """Lihat isi paling atas tanpa mengambilnya."""
+        if self.top == 0:
+            return None
+        return self.data[self.top - 1]
+
     def display(self):
         if self.top == 0:
-            print("Riwayat donasi masih kosong!")
+            print("Belum ada donasi yang bisa dibatalkan.")
         else:
             print("(paling atas = donasi terakhir)")
             for i in range(self.top - 1, -1, -1):
-                d = self.data[i]
-                print("Riwayat ke-" + str(i + 1) + ": " + d[0] + " " + str(d[1]) + " unit")
+                d = self.data[i]      # d = [gudang, barang, jumlah]
+                print(str(i + 1) + ". " + d[0] + " - " + d[1] + " " + str(d[2]))
