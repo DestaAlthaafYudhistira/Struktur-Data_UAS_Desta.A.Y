@@ -72,7 +72,7 @@ def tambah_gudang():
     else:
         stok[nama] = {}
         riwayat.tambah_depan("Admin menambah gudang " + nama)
-        print("Gudang " + nama + " ditambahkan.")
+        print(nama + " ditambahkan.")
 
 
 def tambah_penerima():
@@ -91,7 +91,7 @@ def lihat_stok():
     if g == None:
         return
     if len(stok[g]) == 0:
-        print("Gudang " + g + " masih kosong.")
+        print(g + " masih kosong.")
         return
 
     root = Tree("Sembako - " + g)
